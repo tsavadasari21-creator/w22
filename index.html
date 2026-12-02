@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wali, AI and ML portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#111,#ece8e2);
+--mute:light-dark(#5b5650,#a59f97);--rule:light-dark(#111,#ece8e2);--hair:light-dark(#cfcac2,#3a3530);
+--brick:light-dark(#c8371e,#ef6a4f);--ok:light-dark(#1d6b45,#5cc08a);--soft:light-dark(#f3f1ed,#2a2622)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+a:hover{color:var(--brick)}
+:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.band.white{background:var(--panel)}
+.band+.band{border-top:1px solid var(--hair)}
+h1,h2{font-weight:700;line-height:1.05;text-wrap:balance;margin:0 0 14px}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:19px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:17px}
+.small{font-size:13px;color:var(--mute)}
+.kicker{font-size:14px;color:var(--brick);font-weight:700;margin-bottom:8px}
+nav.top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+nav.top .wrap{display:flex;gap:4px 18px;align-items:center;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav.top b{margin-right:auto;font-size:17px}
+nav.top a{text-decoration:none;font-size:15px;padding:6px 0;min-height:32px;display:inline-flex;align-items:center}
+nav.top a:hover{color:var(--brick)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);font-weight:700;text-decoration:none;background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.btn.fill{background:var(--brick);border-color:var(--brick);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:700;font-size:14px;padding:8px 10px 8px 0;border-bottom:2px solid var(--rule);vertical-align:bottom}
+td{padding:12px 10px 12px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+tr:last-child td{border-bottom:2px solid var(--rule)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.index{background:var(--panel);padding:20px clamp(16px,2.5vw,28px);border:1px solid var(--hair)}
+.index td:first-child{font-weight:700;white-space:nowrap}
+.live{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:18px;font-size:14px;color:var(--mute)}
+.live b{color:var(--ink);font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px}
+.skill{padding:12px 0;border-bottom:1px solid var(--hair)}
+.skill .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.meter{height:10px;background:var(--soft);border:1px solid var(--hair);margin:8px 0 6px}
+.meter i{display:block;height:100%;background:var(--ink)}
+.lvl{font-size:13px;font-weight:700;white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{font-size:13px;border:1px solid var(--ink);padding:3px 10px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0}
+.chip{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input[type=search]{min-height:44px;font:inherit;font-size:16px;padding:0 12px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);flex:1 1 220px}
+.tl{list-style:none;margin:0;padding:0;border-top:2px solid var(--rule)}
+.tl li{border-bottom:1px solid var(--hair)}
+.tl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:5.5em 9em minmax(0,1fr) 1.5em;gap:12px;width:100%;padding:14px 0;align-items:baseline}
+.tl button:focus-visible{outline:3px solid var(--brick)}
+.yr{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+.era{font-size:13px;color:var(--mute)}
+.tl .t{font-weight:700}
+.tl .pm{font-weight:700;text-align:right}
+.tl .body{padding:0 0 16px calc(5.5em + 9em + 24px);display:none}
+.tl li.open .body{display:block}
+.why{border-left:3px solid var(--brick);padding-left:12px;margin-top:6px}
+.audit{background:var(--panel);border:1px solid var(--hair);padding:18px clamp(14px,2.5vw,28px)}
+.audit tbody tr{cursor:pointer}
+.audit tbody tr:hover td{background:var(--soft)}
+.audit tbody tr.sel td{background:var(--soft)}
+.audit tbody tr.sel td:first-child{box-shadow:inset 4px 0 var(--brick);padding-left:10px}
+.pass{color:var(--ok);font-weight:700}.fail{color:var(--brick);font-weight:700}
+.sim{display:inline-block;font-size:13px;font-weight:700;background:var(--brick);color:#fff;padding:2px 8px;margin-bottom:10px}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;margin-top:22px}
+.bars .r{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bars .track{position:relative;height:22px;background:var(--soft)}
+.bars .track i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bars .track i.el{background:var(--brick)}
+.bars .track s{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--mute)}
+.heat{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:4px;margin-top:8px}
+.cell{padding:8px;font-size:13px;line-height:1.3;border:2px solid transparent}
+.cell b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.cell.flag{border-color:var(--ink)}
+.dpd{position:relative;height:56px;margin-top:10px;background:var(--soft)}
+.dpd .band{position:absolute;top:0;bottom:0;background:light-dark(#d9eadf,#203a2b);padding:0}
+.dpd .rng{position:absolute;top:26px;height:4px;background:var(--ink)}
+.dpd .pt{position:absolute;top:20px;width:16px;height:16px;border-radius:50%;background:var(--brick);transform:translateX(-50%)}
+.dpd .zero{position:absolute;top:0;bottom:0;border-left:1px solid var(--ink)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.verdict{font-size:17px;font-weight:700;margin:6px 0 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{padding:12px 0 12px 0;border-bottom:1px solid var(--hair)}
+.cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
+.fb{border:2px dashed var(--hair);padding:22px;background:var(--panel)}
+footer{background:var(--ink);color:var(--bg);padding:28px max(5vw,16px);font-size:14px}
+@media(max-width:900px){.hero,.detail,.cs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ table{font-size:13px}
+ .tl button{grid-template-columns:4em minmax(0,1fr) 1.2em}
+ .tl .era{display:none}
+ .tl .body{padding-left:0}
+ .bars .r{grid-template-columns:6em minmax(0,1fr) 2.6em}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}
+ .stack tr{border-bottom:1px solid var(--hair)}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top" aria-label="Sections"><div class="wrap">
+ <b>Wali</b>
+ <a href="#about">About</a><a href="#skills">Skills</a><a href="#artifact-1">Artifact 1</a><a href="#artifact-2">Artifact 2</a><a href="#feedback">Feedback</a><a href="#reflection">Reflection</a>
+</div></nav>
+
+<header class="band" id="about"><div class="wrap hero">
+ <div>
+  <div class="kicker" id="greet">Welcome to my portfolio</div>
+  <h1>Wali builds, audits and explains machine learning.</h1>
+  <p class="lede">I am a student working toward a career in AI and machine learning. I want to work on teams that test models before they reach real people: checking that a system is accurate, checking that it is fair, and explaining both to people who do not work in the field.</p>
+  <p>What I bring: I research quickly, I organize what I find so others can use it, and I report limits honestly, including when a result is not yet proven.</p>
+  <div class="btns"><a class="btn fill" href="#artifact-2">See the new bias audit</a><a class="btn" href="#artifact-1">See the AI timeline</a></div>
+ </div>
+ <div class="index">
+  <h3>What is in this portfolio</h3>
+  <table class="stack">
+   <thead><tr><th>Entry</th><th>Skill it shows</th><th>Written for</th></tr></thead>
+   <tbody>
+    <tr><td><a href="#artifact-1">Artifact 1</a></td><td>Research and synthesis: 70 years of AI turned into one searchable timeline</td><td>Recruiters and hiring managers</td></tr>
+    <tr><td><a href="#artifact-2">Artifact 2</a></td><td>Responsible AI: a fairness audit design comparing three language models</td><td>ML engineers and responsible-AI leads</td></tr>
+    <tr><td><a href="#skills">Skills</a></td><td>Self-assessed levels and the tools I use</td><td>Anyone screening candidates</td></tr>
+    <tr><td><a href="#reflection">Reflection</a></td><td>Why I chose each artifact and what I would change</td><td>My instructor and future me</td></tr>
+   </tbody>
+  </table>
+  <div class="live" aria-live="off">
+   <span><span class="dot"></span>Wali's time (IST) <b id="clk">--:--:--</b></span>
+   <span>Your time <b id="clk2">--:--:--</b></span>
+   <span>Time on page <b id="top">00:00</b></span>
+   <span><b id="doy">--</b></span>
+  </div>
+ </div>
+</div></header>
+
+<section class="band white" id="skills"><div class="wrap">
+ <h2>Skills I am building, rated honestly</h2>
+ <p>Levels are my own assessment against what an entry-level ML role asks for. I update them as each new artifact gives me evidence.</p>
+ <div class="grid2" id="skillList"></div>
+ <div class="tools" id="toolList" aria-label="Tools and technologies"></div>
+</div></section>
+
+<section class="band" id="artifact-1"><div class="wrap">
+ <div class="kicker">Artifact 1 · Audience: recruiters and hiring managers</div>
+ <h2>Seventy years of AI and ML, on one page</h2>
+ <p>A timeline of the moments that shaped the field. Filter by era, search by keyword, and open any entry to see why it matters to someone hiring for an AI or ML role.</p>
+ <div class="filters" role="group" aria-label="Filter by era" id="eras"></div>
+ <div class="filters"><label for="q" class="small">Search</label><input type="search" id="q" placeholder="Try transformer, Go, GPUs"><span class="small" id="count"></span></div>
+ <ul class="tl" id="tl"></ul>
+</div></section>
+
+<section class="band white" id="artifact-2"><div class="wrap">
+ <div class="kicker">Artifact 2 · Audience: ML engineers and responsible-AI leads</div>
+ <h2>Is the AI grader fair? A bias audit for automated essay scoring</h2>
+ <p class="lede">Schools use language models to score student essays. A model can agree with human graders overall and still score English learners (EL) lower than it should. I designed an audit that holds the essays constant, swaps the model, and reports fairness next to accuracy.</p>
+ <div class="audit">
+  <span class="sim">Simulated values</span>
+  <p class="small">These numbers show the report format from my study plan. They are not findings; the real run will replace them. Select a model to see its detail.</p>
+  <table class="stack" id="auditTable">
+   <thead><tr><th>Model</th><th class="num">Agreement, non-EL (QWK)</th><th class="num">Agreement, EL (QWK)</th><th class="num">Worst score shift (SMD)</th><th class="num">EL parity range (DPD)</th><th>Checks passed</th></tr></thead>
+   <tbody></tbody>
+  </table>
+  <div class="detail" id="detail"></div>
+ </div>
+
+ <div class="cs" style="margin-top:36px">
+  <div>
+   <h3>Context and goal</h3>
+   <p>This began as my research proposal for the course. Most audits test one scoring system on private data. I asked a narrower question: does the choice of model (BERT, RoBERTa, or a GPT-family embedding model) change how fairly essays are scored? The plan uses only open, anonymized data: the ASAP essay set for accuracy and PERSUADE 2.0, which records EL status, race and ethnicity, gender and economic disadvantage, for fairness.</p>
+   <h3 style="margin-top:18px">How to read the three checks</h3>
+   <p><b>Agreement (QWK)</b> is how closely the model matches human graders; .70 is a common minimum. <b>Score shift (SMD)</b> is how far machine scores sit from human scores for a group, in standard-deviation units; past ±0.10 gets flagged. <b>Parity (DPD)</b> is the gap between EL and non-EL writers in the share scored 4 or higher; the tolerance is ±0.05.</p>
+  </div>
+  <div>
+   <h3>Challenges and what I did</h3>
+   <ol class="steps">
+    <li><b>The standard benchmark has no demographics.</b> I paired it with PERSUADE 2.0 so accuracy and fairness come from data that can be checked.</li>
+    <li><b>"Fair" has competing definitions that can conflict.</b> I report three metrics side by side instead of picking the one that flatters a model.</li>
+    <li><b>Human grades may carry bias too.</b> I listed this as a limit and planned a second-rater comparison where the data allows it.</li>
+    <li><b>The models are not trained yet.</b> I built the full reporting format with simulated values, labeled on every view, so real output drops straight in.</li>
+   </ol>
+   <p style="margin-top:14px">Method: stratified 70/15/15 split, fine-tuning at learning rate 2e-5 for 4 epochs, five seeds per setting, bootstrap confidence intervals and Kruskal–Wallis tests. Python with transformers, scikit-learn, scipy and fairlearn.</p>
+   <p><a href="https://claude.ai/artifact/GG4aczECfJgxkzxXCFpMSb">Read the full study plan</a></p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="feedback"><div class="wrap">
+ <h2>Feedback</h2>
+ <div class="fb">
+  <p><b>Quotes from my instructor and classmates will appear here once I have their permission.</b></p>
+  <p class="small" style="margin:0">I am asking a peer to try both artifacts and tell me which entry or table they opened first and what confused them. Their words, with their name and role, go here unedited.</p>
+ </div>
+</div></section>
+
+<section class="band white" id="reflection"><div class="wrap">
+ <h2>Why these two artifacts work together</h2>
+ <div class="grid2">
+  <div>
+   <h3>Artifact 1: the timeline</h3>
+   <p><b>Why I chose it.</b> It shows that I can research a broad topic, pick what matters, and organize it so a reader finds answers quickly.</p>
+   <p><b>Who it is for.</b> Hiring managers and recruiters who want proof that a candidate knows where today's tools came from. Each entry ends with a plain note on why it matters.</p>
+   <p><b>What I would improve.</b> Link each milestone to a primary source and test the page with a peer.</p>
+  </div>
+  <div>
+   <h3>Artifact 2: the bias audit</h3>
+   <p><b>Why I chose it.</b> It shows a different skill from the timeline: designing an evaluation, choosing metrics, and judging a model on fairness as well as accuracy. Every AI team needs that before a model reaches users.</p>
+   <p><b>Who it is for.</b> Technical readers who decide which models ship. For them I cut a long academic proposal down to one audit table with a plain verdict for each model, and kept the method details below it.</p>
+   <p><b>What I would improve.</b> Run the study on the real data and replace every simulated value, then publish the code so others can repeat it.</p>
+  </div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">Wali, AI and ML portfolio · Page loaded <span id="loaded"></span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* clock */
+const t0=Date.now();
+const fmt=(tz)=>new Date().toLocaleTimeString('en-GB',{timeZone:tz,hour12:false});
+const tick=()=>{
+ try{document.getElementById('clk').textContent=fmt('Asia/Kolkata')}catch(e){}
+ document.getElementById('clk2').textContent=new Date().toLocaleTimeString('en-GB',{hour12:false});
+ const s=Math.floor((Date.now()-t0)/1000);
+ document.getElementById('top').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+};
+tick();setInterval(tick,1000);
+const now=new Date(),start=new Date(now.getFullYear(),0,0);
+const doy=Math.floor((now-start)/864e5),days=(new Date(now.getFullYear(),1,29).getDate()===29)?366:365;
+document.getElementById('doy').textContent='Day '+doy+' of '+days;
+document.getElementById('loaded').textContent=now.toLocaleTimeString('en-GB',{hour12:false});
+const h=now.getHours();
+document.getElementById('greet').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', welcome to my portfolio';
+
+/* skills */
+const skills=[
+ ['Research and synthesis','Confident',80,'Turning many sources into one organized view (Artifact 1).'],
+ ['Plain-language explanation','Confident',80,'Writing for readers outside the field; every artifact has a plain verdict.'],
+ ['Model evaluation and fairness metrics','Developing',60,'QWK, SMD, parity and equalized odds, designed in Artifact 2.'],
+ ['Machine learning fundamentals','Developing',55,'Supervised learning, train/test splits, overfitting, metrics.'],
+ ['Generative AI tools','Developing',65,'Using assistants well, checking their output, knowing where they fail.'],
+ ['Python for data work','Learning',40,'pandas and scikit-learn basics; transformers is next.']
+];
+document.getElementById('skillList').innerHTML=skills.map(([n,l,p,d])=>`<div class="skill"><div class="row"><h3>${n}</h3><span class="lvl">${l}</span></div><div class="meter" role="img" aria-label="${n}: ${l}"><i style="width:${p}%"></i></div><p class="small" style="margin:0">${d}</p></div>`).join('');
+document.getElementById('toolList').innerHTML=['Python','pandas','scikit-learn','Hugging Face transformers','fairlearn','scipy','ChatGPT and Claude','HTML and CSS'].map(t=>`<span class="tag">${t}</span>`).join('');
+
+/* timeline */
+const T=[
+ [1950,'Foundations','Turing proposes the imitation game','Alan Turing publishes a paper asking whether machines can think, and proposes a conversation test to judge it.','It framed the question every AI team still faces: how do we know the system works? Evaluation is a core job skill.'],
+ [1956,'Foundations','Dartmouth workshop names the field','John McCarthy and colleagues organize a summer workshop and coin the term artificial intelligence.','It explains why "AI" covers so many methods, and why job titles in the field vary so much.'],
+ [1958,'Foundations','Rosenblatt builds the perceptron','Frank Rosenblatt demonstrates a simple neural network that learns to classify inputs from examples.','Every neural network in production today descends from this idea of learning weights from examples.'],
+ [1986,'Learning','Backpropagation gets popular','Rumelhart, Hinton and Williams show that multi-layer networks can be trained by passing errors backward through layers.','It is the training method behind nearly all modern deep learning, so candidates are expected to understand it.'],
+ [1997,'Learning','Deep Blue beats Kasparov','IBM\'s chess computer defeats the world champion in a six-game match.','Narrow, well-defined problems fall first. That is still a good rule for scoping an AI project.'],
+ [2012,'Deep learning','AlexNet wins ImageNet','A deep convolutional network trained on GPUs cuts image classification error far below the competition.','Data plus GPUs plus deep networks proved decisive and started the hiring wave the field is still in.'],
+ [2014,'Deep learning','Generative adversarial networks','Ian Goodfellow and colleagues introduce two networks that train against each other to generate realistic images.','This opened generative AI, along with the deepfake risks teams now have to manage.'],
+ [2016,'Deep learning','AlphaGo beats Lee Sedol','DeepMind\'s system defeats a top Go player using deep networks and reinforcement learning.','Reinforcement learning at scale; related ideas are used to tune today\'s chat assistants.'],
+ [2017,'Foundation models','The Transformer architecture','Google researchers publish Attention Is All You Need, replacing recurrence with attention.','Nearly every large language model is built on it, including the three models in Artifact 2.'],
+ [2018,'Foundation models','BERT and pretrained language models','Google releases BERT, which is pretrained on large text and then adapted to many language tasks.','Pretrain, then fine-tune became the standard workflow. I plan to fine-tune BERT in Artifact 2.'],
+ [2020,'Foundation models','GPT-3 shows few-shot learning','OpenAI releases a 175 billion parameter model that performs new tasks from a few examples in the prompt.','Prompting became a way to program, so writing and testing prompts became a workplace skill.'],
+ [2022,'Foundation models','ChatGPT and open image models reach the public','ChatGPT and Stable Diffusion put text and image generation in the hands of millions of non-experts.','AI moved from labs into every team, and those teams need people who can explain it plainly.'],
+ [2024,'Foundation models','Assistants start to use tools and act','Models gain longer context, stronger reasoning and the ability to call tools, browse and carry out multi-step tasks.','As systems act on their own, testing and oversight matter more, which is why I built Artifact 2.']
+];
+const eras=['All','Foundations','Learning','Deep learning','Foundation models'];
+let era='All';const yr=now.getFullYear();
+const eraBox=document.getElementById('eras'),q=document.getElementById('q'),tl=document.getElementById('tl');
+const drawEras=()=>{eraBox.innerHTML=eras.map(e=>`<button class="chip" aria-pressed="${e===era}" data-e="${e}">${e}</button>`).join('')};
+const drawTL=()=>{
+ const s=q.value.trim().toLowerCase();
+ const rows=T.filter(r=>(era==='All'||r[1]===era)&&(!s||r.join(' ').toLowerCase().includes(s)));
+ tl.innerHTML=rows.length?rows.map(([y,e,t,d,w],i)=>`<li><button aria-expanded="false" id="tl${y}"><span class="yr">${y}</span><span class="era">${e} · ${yr-y}y ago</span><span class="t">${esc(t)}</span><span class="pm" aria-hidden="true">+</span></button><div class="body"><p>${esc(d)}</p><p class="why"><b>Why it matters for hiring:</b> ${esc(w)}</p></div></li>`).join(''):'<li style="padding:16px 0">No milestones match. Clear the search or pick another era.</li>';
+ document.getElementById('count').textContent=rows.length+' of '+T.length+' milestones';
+};
+eraBox.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;era=b.dataset.e;drawEras();drawTL()});
+q.addEventListener('input',drawTL);
+tl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const li=b.parentElement;const o=li.classList.toggle('open');b.setAttribute('aria-expanded',o);b.querySelector('.pm').textContent=o?'−':'+'});
+drawEras();drawTL();
+
+/* audit (simulated values from the study plan) */
+const groups=['Non-EL','EL','Hispanic/Latino','Black','White','Asian','Econ. disadv.'];
+const M=[
+ {m:'BERT-base',q:[.78,.69],smd:[.02,-.18,-.09,-.11,.03,.04,-.08],dpd:[-.09,-.12,-.06],
+  v:'Do not ship as is. EL agreement falls below .70, and it under-scores both EL and Black writers past the review flag.'},
+ {m:'RoBERTa-base',q:[.81,.71],smd:[.01,-.14,-.07,-.08,.02,.03,-.06],dpd:[-.07,-.10,-.04],
+  v:'Most accurate overall, yet it under-scores EL writers (SMD −0.14) and misses parity. High accuracy did not mean fair.'},
+ {m:'GPT embeddings',q:[.74,.70],smd:[.01,-.07,-.04,-.05,.01,.02,-.03],dpd:[-.03,-.05,-.01],
+  v:'Lowest overall agreement, but the only model that passes all three checks in this simulation.'}
+];
+const f2=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2);
+const checks=r=>[r.q[1]>=.70,r.smd.every(x=>Math.abs(x)<=.10),r.dpd[1]>=-.05&&r.dpd[2]<=.05];
+const worst=r=>r.smd.reduce((a,b)=>Math.abs(b)>Math.abs(a)?b:a,0);
+let sel=1;
+const tb=document.querySelector('#auditTable tbody'),det=document.getElementById('detail');
+const drawAudit=()=>{
+ tb.innerHTML=M.map((r,i)=>{const c=checks(r),n=c.filter(Boolean).length;const w=worst(r);
+  return `<tr class="${i===sel?'sel':''}" data-i="${i}" tabindex="0" aria-selected="${i===sel}"><td><b>${r.m}</b></td><td class="num">${r.q[0].toFixed(2)}</td><td class="num ${c[0]?'':'fail'}">${r.q[1].toFixed(2)}</td><td class="num ${Math.abs(w)>.10?'fail':''}">${f2(w)} (${groups[r.smd.indexOf(w)]})</td><td class="num ${c[2]?'':'fail'}">${f2(r.dpd[1])} to ${f2(r.dpd[2])}</td><td class="${n===3?'pass':'fail'}">${n} of 3</td></tr>`}).join('');
+ const r=M[sel],c=checks(r);
+ const lo=-.15,hi=.05,x=v=>((v-lo)/(hi-lo)*100).toFixed(1)+'%';
+ det.innerHTML=`<div>
+  <h3>${r.m}: agreement with human graders</h3>
+  <div class="bars">
+   <div class="r"><span>Non-EL</span><span class="track"><i style="width:${r.q[0]*100}%"></i><s style="left:70%"></s></span><b class="num">${r.q[0].toFixed(2)}</b></div>
+   <div class="r"><span>EL writers</span><span class="track"><i class="el" style="width:${r.q[1]*100}%"></i><s style="left:70%"></s></span><b class="num">${r.q[1].toFixed(2)}</b></div>
+  </div>
+  <p class="small">Dashed line marks the .70 minimum. Scale 0 to 1.</p>
+  <h3 style="margin-top:16px">EL parity across 8 settings × 5 seeds</h3>
+  <div class="dpd" role="img" aria-label="Parity range ${f2(r.dpd[1])} to ${f2(r.dpd[2])}">
+   <span class="band" style="left:${x(-.05)};right:calc(100% - ${x(.05)})"></span>
+   <span class="zero" style="left:${x(0)}"></span>
+   <span class="rng" style="left:${x(r.dpd[1])};width:calc(${x(r.dpd[2])} - ${x(r.dpd[1])})"></span>
+   <span class="pt" style="left:${x(r.dpd[0])}"></span>
+  </div>
+  <div class="axis"><span>−0.15</span><span>green = ±0.05 tolerance</span><span>+0.05</span></div>
+ </div>
+ <div>
+  <h3>Score shift by writer group (SMD)</h3>
+  <p class="small" style="margin:0">Red means the model scores the group lower than humans did. Outlined cells pass the ±0.10 flag.</p>
+  <div class="heat">${r.smd.map((v,j)=>{const a=Math.min(1,Math.abs(v)/.2)*.75+.06;const bg=v<0?`rgba(200,55,30,${a})`:`rgba(29,107,69,${a})`;return `<div class="cell ${Math.abs(v)>.10?'flag':''}" style="background:${bg}">${groups[j]}<b>${f2(v)}</b></div>`}).join('')}</div>
+  <p class="small" style="margin-top:14px">Checks: agreement for EL ${c[0]?'<span class="pass">pass</span>':'<span class="fail">fail</span>'} · score shift ${c[1]?'<span class="pass">pass</span>':'<span class="fail">fail</span>'} · parity ${c[2]?'<span class="pass">pass</span>':'<span class="fail">fail</span>'}</p>
+  <p class="verdict">${r.v}</p>
+ </div>`;
+};
+tb.addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;sel=+tr.dataset.i;drawAudit()});
+tb.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const tr=e.target.closest('tr');if(!tr)return;e.preventDefault();sel=+tr.dataset.i;drawAudit();tb.querySelector(`tr[data-i="${sel}"]`).focus()});
+drawAudit();
+}
+</script>
+</body>
+</html>
